@@ -1,9 +1,40 @@
+Options -Indexes
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Allow ACME / security.txt and other well-known files
+  RewriteRule ^\.well-known/ - [L]
+
+  # Block hidden files and folders (.env, .git, .htaccess, ...)
+  RewriteRule (^|/)\. - [F,L]
+
+  # Block project source and tooling folders
+  RewriteRule ^(src|docs|supabase|automation|node_modules|dist|scripts)(/|$) - [F,L,NC]
+
+  # Block documentation, database and archive files anywhere
+  RewriteRule \.(md|sql|zip|tar|gz|bak|log|sh|ya?ml|lock|pem|key)$ - [F,L,NC]
+
+  # Block project files at the web root (site JS/CSS is served from /assets)
+  RewriteRule ^[^/]+\.(js|cjs|mjs|ts|jsx|tsx)$ - [F,L,NC]
+  RewriteRule ^(package(-lock)?\.json|tsconfig[^/]*\.json|composer\.(json|lock)|vite\.config\.[a-z]+|eslint\.config\.[a-z]+)$ - [F,L,NC]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l
   RewriteRule . /index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), magnetometer=(), gyroscope=(), accelerometer=()"
+  Header always set X-Frame-Options "DENY"
+
+  # Report-Only first: watch the browser console on every page, then switch to
+  # Content-Security-Policy once there are no violations. frame-ancestors is
+  # only enforced in the real header; X-Frame-Options covers framing until then.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://img.youtube.com; media-src 'self' blob: https://assets.mixkit.co; connect-src 'self' https://lityzhdoaztveqcxgsxr.supabase.co wss://lityzhdoaztveqcxgsxr.supabase.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 </IfModule>

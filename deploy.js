@@ -1,31 +1,14 @@
-import * as ftp from "basic-ftp";
-import dotenv from "dotenv";
+import { connectSecure } from "./ftp-connect.js";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import fs from "fs";
-
-// Load environment variables from .env
-dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 async function deploy() {
-  const client = new ftp.Client();
-  client.ftp.verbose = true; // Output detailed logs
-
-  const host = process.env.FTP_HOST;
-  const user = process.env.FTP_USER;
-  const password = process.env.FTP_PASSWORD;
-  const secure = process.env.FTP_SECURE === 'true' || process.env.FTP_SECURE === '1';
+  let client;
   let remoteDir = process.env.FTP_REMOTE_DIR || "public_html";
-
-  // Validate credentials
-  if (!host || !user || !password) {
-    console.error("❌ Error: Missing FTP credentials in .env file.");
-    console.error("Please ensure FTP_HOST, FTP_USER, and FTP_PASSWORD are set.");
-    process.exit(1);
-  }
 
   const localDistPath = resolve(__dirname, "dist");
   if (!fs.existsSync(localDistPath)) {
@@ -34,13 +17,8 @@ async function deploy() {
   }
 
   try {
-    console.log(`🔌 Connecting to FTP server: ${host}...`);
-    await client.access({
-      host: host,
-      user: user,
-      password: password,
-      secure: secure,
-    });
+    console.log("🔌 Connecting to FTP server over FTPS (certificate verified)...");
+    client = await connectSecure({ verbose: true });
 
     console.log("✅ Connected successfully!");
 
@@ -59,7 +37,7 @@ async function deploy() {
     console.error("❌ Deployment failed:", err);
     process.exit(1);
   } finally {
-    client.close();
+    client?.close();
   }
 }
 
