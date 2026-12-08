@@ -6,7 +6,7 @@ export const categoriesData = [
   { id: 'Cinematography', labelKey: 'portfolio.cat_cinematography', color: '#ff5a36' },
   { id: 'Videography', labelKey: 'portfolio.cat_videography', color: '#ff8a3d' },
   { id: 'Photography', labelKey: 'portfolio.cat_photography', color: '#6ec8ff' },
-  { id: 'Post Production', labelKey: 'portfolio.cat_postproduction', color: '#FFC23d' },
+  { id: 'Post Production', labelKey: 'portfolio.cat_postproduction', color: '#4d9fff' },
   { id: 'AI Production', labelKey: 'portfolio.cat_ai', color: '#a68bff' },
   { id: 'Content CRM & Engagement', labelKey: 'portfolio.cat_crm', color: '#3ddc97' }
 ];
