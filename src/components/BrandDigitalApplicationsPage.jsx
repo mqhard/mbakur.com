@@ -276,7 +276,7 @@ const BrandDigitalApplicationsPage = ({ project, t, isRTL }) => {
     return (
         <div style={{
             width: '100%',
-            minHeight: '100vh',
+            minHeight: '100%',
             background: primaryColor,
             color: '#FFF',
             display: 'flex',

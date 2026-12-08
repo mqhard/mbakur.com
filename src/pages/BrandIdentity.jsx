@@ -126,7 +126,6 @@ const BrandIdentity = () => {
       width: '100%',
       minHeight: '100vh',
       overflowX: 'hidden',
-      overflowY: selectedPath ? 'auto' : 'hidden', // Lock scroll when in Hub
       position: 'relative',
       fontFamily: 'var(--font-primary)',
       backgroundColor: '#050505',
@@ -178,12 +177,12 @@ const BrandIdentity = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
               transition={{ duration: 0.8 }}
-              style={{ width: '100%', height: '100vh', position: 'relative' }}
+              style={{ width: '100%', minHeight: 'calc(100svh - var(--site-header-height) - env(safe-area-inset-top, 0px) - var(--bottom-nav-space))', position: 'relative', display: 'flex' }}
             >
               {/* Removed Full Screen Cinematic Backgrounds and Vignette to show global gradient */}
 
               {/* PS5 Content Overlay */}
-              <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 10, padding: '10vh 5%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', textAlign: 'start' }}>
+              <div style={{ position: 'relative', width: '100%', zIndex: 10, padding: '10vh 5%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', textAlign: 'start' }}>
                 
                 {/* Header Title */}
                 <h1 style={{ fontSize: '1.2rem', textTransform: 'uppercase', letterSpacing: 'var(--tracking-widest)', color: 'rgba(255,255,255,0.5)', marginBottom: '2rem', width: '100%', textAlign: 'center' }}>{t('brandIdentity.hub.title', 'What Are You Building?')}</h1>

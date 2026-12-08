@@ -1,33 +1,47 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { BOTTOM_BAR_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '../lib/device';
+
+const POSTER = '/hero-poster.jpg';
 
 const Hero = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const isRTL = i18n.language === 'ar';
+  const touch = useMediaQuery(BOTTOM_BAR_QUERY);
+  const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
+  const [failed, setFailed] = useState(false);
+  const video = useRef(null);
+  const saveData = typeof navigator !== 'undefined' && navigator.connection?.saveData;
+  const src = touch ? '/hero-mobile.mp4' : '/hero-desktop.mp4';
+  const showVideo = !reduced && !saveData && !failed;
+
+  useEffect(() => {
+    // Autoplay can be refused (low power mode, browser policy); fall back to the poster.
+    video.current?.play()?.catch(err => { if (err?.name !== 'AbortError') setFailed(true); });
+  }, [src, showVideo]);
 
   return (
-    <section className="hero-section" style={{ height: '100vh', position: 'relative', overflow: 'hidden' }}>
-      {/* Video Background (Place your video in the public folder as hero-bg.mp4) */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          zIndex: 0
-        }}
-      >
-        <source src="/hero-background.mp4" type="video/mp4" />
-      </video>
+    <section className="hero-section" style={{ position: 'relative', overflow: 'hidden', backgroundImage: `url(${POSTER})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      {showVideo && (
+        <video
+          ref={video}
+          key={src}
+          src={src}
+          poster={POSTER}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          onError={() => setFailed(true)}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }}
+        />
+      )}
 
       {/* Top Gradient Overlay (for Logo/Language readability) */}
       <div
@@ -52,18 +66,6 @@ const Hero = () => {
       />
 
       <div className="container" style={{ position: 'relative', zIndex: 1, height: '100%' }}>
-
-        {/* Top: Name as Logo aligned with Language Button */}
-        <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          style={{ position: 'absolute', top: 'clamp(32px, 8vh, 100px)', left: 0, width: '100%', textAlign: 'center', zIndex: 10 }}
-        >
-          <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', lineHeight: 1, margin: 0, letterSpacing: 'var(--tracking-wide)', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
-            {t('hero.title1')} <span>{t('hero.title2')}</span>
-          </h1>
-        </motion.div>
 
         {/* Bottom: Subtitle & Buttons */}
         <div className="hero-content" style={{ position: 'absolute', bottom: '10vh', left: 0, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2.5rem', zIndex: 10 }}>
@@ -123,7 +125,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <motion.div
+      <motion.div className="hero-scroll-cue"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}

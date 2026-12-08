@@ -36,7 +36,7 @@ const BrandTypographyPage = ({ project, t, isRTL }) => {
     return (
         <div style={{
             width: '100%',
-            height: '100vh',
+            height: '100%',
             background: bgColor,
             color: textColor,
             display: 'flex',

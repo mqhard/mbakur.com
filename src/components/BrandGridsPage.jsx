@@ -47,7 +47,7 @@ const BrandGridsPage = ({ project, t, isRTL }) => {
     return (
         <div style={{
             width: '100%',
-            height: '100vh',
+            height: '100%',
             background: primaryColor,
             position: 'relative',
             overflow: 'hidden',

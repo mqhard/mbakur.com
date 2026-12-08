@@ -34,7 +34,7 @@ const PageLayout = ({ children, project }) => {
             style={{
                 background: bgColor,
                 color: textColor,
-                height: 'calc(100svh - var(--site-header-height))',
+                height: 'calc(100svh - var(--site-header-height) - env(safe-area-inset-top, 0px) - var(--bottom-nav-space))',
                 width: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -166,7 +166,7 @@ const IndexPage = ({ t, isRTL }) => {
 
             {/* Right side: List of sections in Grid */}
             <div style={{ flex: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: isRTL ? '0 5% 0 0' : '0 0 0 5%', zIndex: 2 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem 3rem', maxHeight: '80vh', overflowY: 'auto', paddingRight: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem 3rem', maxHeight: '100%', overflowY: 'auto', paddingRight: '1rem' }}>
                     {sections.map((sec, i) => (
                         <motion.div 
                             key={sec.num}
@@ -671,13 +671,13 @@ const BrandGuideViewer = () => {
     return (
         <PageLayout project={project}>
             <AnimatePresence mode="wait">
-                <motion.div key={currentPage} style={{flexGrow: 1, position: 'relative'}}>
+                <motion.div key={currentPage} className="brand-guide-page" style={{ flexGrow: 1, position: 'relative', minHeight: 0, overflowY: 'auto', overflowX: 'hidden' }}>
                     {renderCurrentPage()}
                 </motion.div>
             </AnimatePresence>
 
             {/* Combined Navigation and Page Indicator */}
-            <div dir="ltr" style={{ position: 'fixed', bottom: '5vh', [isRTL ? 'left' : 'right']: '5vw', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+            <div dir="ltr" style={{ position: 'fixed', bottom: 'calc(5vh + var(--bottom-nav-space))', [isRTL ? 'left' : 'right']: '5vw', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
                 {/* Section/Page Indicator (Above) */}
                 <div style={{ color: 'white', fontFamily: 'monospace', fontSize: '1.1rem', background: 'rgba(0,0,0,0.5)', padding: '0.6rem 1.2rem', borderRadius: '50px', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center' }}>
                     <span>{currentPage + 1} / {pages.length}</span>

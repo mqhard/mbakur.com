@@ -35,7 +35,7 @@ function App() {
       <SiteHeader key={location.pathname} onLogin={() => setIsLoginOpen(true)} />
       {isLoginOpen && <Login isModal={true} onClose={() => setIsLoginOpen(false)} />}
 
-      <main id="main-content">
+      <main id="main-content" className={location.pathname === '/' ? 'is-home' : undefined}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/expertise" element={<ExpertisePage />} />

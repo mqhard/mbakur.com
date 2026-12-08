@@ -22,7 +22,7 @@ const BrandColorsPage = ({ data, t, isRTL, project }) => {
 
     const containerStyle = {
         width: '100%',
-        height: '100vh',
+        height: '100%',
         display: 'flex',
         flexDirection: isRTL ? 'row-reverse' : 'row',
         background: '#FFFFFF', // The right panel is white
