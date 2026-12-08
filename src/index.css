@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@300;400;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Amiri:wght@700&family=Marcellus&family=El+Messiri:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap');
 
 
 :root {
@@ -336,11 +336,10 @@ button {
   --site-header-height: 80px;
   --bottom-nav-height: 64px;
   --bottom-nav-space: 0px;
-  /* Name typeface. Option A (default): editorial serif. Option B: --font-name: 'Marcellus', Georgia, serif;
-     --font-name-weight: 400; --font-name-ar: 'El Messiri', 'Cairo', sans-serif; --font-name-ar-weight: 600; */
+  /* Name typeface: editorial serif in English; Arabic matches the hero subtitle (Tajawal 700). */
   --font-name: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-name-weight: 600;
-  --font-name-ar: 'Amiri', 'Times New Roman', serif;
+  --font-name-ar: 'Tajawal', 'Cairo', sans-serif;
   --font-name-ar-weight: 700;
 }
 html { scroll-padding-top: calc(var(--site-header-height) + 24px); scroll-padding-bottom: calc(var(--bottom-nav-space) + 16px); }
