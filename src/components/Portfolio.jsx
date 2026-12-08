@@ -51,7 +51,7 @@ const Portfolio = () => {
   };
 
   return (
-    <section ref={section} className="section portfolio-section" style={{ '--cat': current ? colorOf(current.id) : 'var(--color-magenta)' }}>
+    <section ref={section} className="section portfolio-section" style={{ '--cat': colorOf(current ? current.id : 'Selected Works') }}>
       <div className="container">
         <motion.h2
           className="portfolio-title"
