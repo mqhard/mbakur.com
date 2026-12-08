@@ -1,11 +1,18 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Play } from 'lucide-react';
 import VideoModal from './VideoModal';
 import { categoriesData, projectsData } from '../data/portfolioData';
 import { useMediaQuery } from '../lib/device';
+
+// Cards enter in reading order after a filter change; no reshuffling.
+const gridMotion = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
+const cardMotion = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
+};
 
 const Portfolio = () => {
   const { t, i18n } = useTranslation();
@@ -46,49 +53,49 @@ const Portfolio = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
-          {t('portfolio.title1', 'Our ')}<span style={{ color: activeColor }}>{t('portfolio.title2', 'Work')}</span>
+          {t('portfolio.title1', 'Our ')}<span className="portfolio-title__accent" style={{ color: activeColor }}>{t('portfolio.title2', 'Work')}</span>
         </motion.h2>
 
         <div className="portfolio-filters" role="group" aria-label={ar ? 'تصفية الأعمال' : 'Filter work'}>
-          {categories.map(cat => (
-            <button
-              key={cat.id}
-              type="button"
-              aria-pressed={activeFilter === cat.id}
-              className="portfolio-filter"
-              style={{ '--chip-color': cat.color }}
-              onClick={() => { setActiveFilter(cat.id); setExpanded(false); }}
-            >
-              {t(cat.labelKey)}
-            </button>
-          ))}
+          {categories.map(cat => {
+            const active = activeFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={active}
+                className="portfolio-filter"
+                onClick={e => {
+                  setActiveFilter(cat.id); setExpanded(false);
+                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+                }}
+              >
+                {active && <motion.span layoutId="portfolio-pill" className="portfolio-filter__pill" transition={{ type: 'spring', stiffness: 420, damping: 38 }} />}
+                <span className="portfolio-filter__label">{t(cat.labelKey)}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <motion.div layout className="portfolio-grid">
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map(project => (
-              <motion.button
-                type="button"
-                layout
-                key={project.id}
-                className="portfolio-card"
-                onClick={() => openProject(project)}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3 }}
-              >
-                <span className="portfolio-card__media">
-                  <img src={project.img} alt="" loading="lazy" decoding="async" />
-                  {project.youtubeId && <span className="portfolio-card__play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
-                </span>
-                <span className="portfolio-card__text">
-                  <span className="portfolio-card__cat">{t(project.catLabelKey)}</span>
-                  <span className="portfolio-card__title">{t(project.titleKey)}</span>
-                </span>
-              </motion.button>
-            ))}
-          </AnimatePresence>
+        <motion.div key={activeFilter} className="portfolio-grid" initial="hidden" animate="show" variants={gridMotion}>
+          {visibleProjects.map(project => (
+            <motion.button
+              type="button"
+              key={project.id}
+              className="portfolio-card"
+              variants={cardMotion}
+              onClick={() => openProject(project)}
+            >
+              <span className="portfolio-card__media">
+                <img src={project.img} alt="" loading="lazy" decoding="async" />
+                {project.youtubeId && <span className="portfolio-card__play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
+              </span>
+              <span className="portfolio-card__text">
+                <span className="portfolio-card__cat">{t(project.catLabelKey)}</span>
+                <span className="portfolio-card__title">{t(project.titleKey)}</span>
+              </span>
+            </motion.button>
+          ))}
         </motion.div>
 
         {filteredProjects.length > visibleProjects.length && (
