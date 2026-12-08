@@ -5,180 +5,109 @@ import { useNavigate } from 'react-router-dom';
 import { Play } from 'lucide-react';
 import VideoModal from './VideoModal';
 import { categoriesData, projectsData } from '../data/portfolioData';
+import { useMediaQuery } from '../lib/device';
 
 const Portfolio = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const ar = i18n.language === 'ar';
+  const compact = useMediaQuery('(max-width: 600px)');
   const [activeFilter, setActiveFilter] = useState('Selected Works');
+  const [expanded, setExpanded] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [currentVideo, setCurrentVideo] = useState({ id: null, isVertical: false });
 
-  const categories = categoriesData;
   const projects = projectsData;
-
+  // Only offer filters that have work behind them.
+  const categories = categoriesData.filter(c => c.id === 'Selected Works' || projects.some(p => p.categoryId === c.id));
   const activeColor = categories.find(c => c.id === activeFilter)?.color || 'var(--color-accent)';
 
-  const filteredProjects = activeFilter === 'Selected Works' 
-    ? projects 
+  const filteredProjects = activeFilter === 'Selected Works'
+    ? projects
     : projects.filter(p => p.categoryId === activeFilter);
+  const limit = compact ? 8 : 12;
+  const visibleProjects = expanded ? filteredProjects : filteredProjects.slice(0, limit);
+
+  const openProject = project => {
+    if (project.youtubeId) {
+      setCurrentVideo({ id: project.youtubeId, isVertical: project.isVertical, titleKey: project.titleKey, descKey: project.descKey });
+      setVideoModalOpen(true);
+    } else if (project.categoryId === 'Brand Identity') {
+      navigate('/brand-gallery');
+    }
+  };
 
   return (
-    <section className="section" style={{ backgroundColor: 'var(--color-bg)', paddingBottom: '3rem', paddingTop: '4rem' }}>
+    <section className="section portfolio-section">
       <div className="container">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginBottom: '4rem' }}>
-          <motion.h2 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', margin: 0, lineHeight: 1 }}
-          >
-            {t('portfolio.title1', 'Our ')}<span style={{ color: activeColor, transition: 'color 0.3s ease' }}>{t('portfolio.title2', 'Work')}</span>
-          </motion.h2>
-          
-          <div style={{ 
-            display: 'flex', 
-            gap: '10px', 
-            flexWrap: 'wrap',
-            background: 'rgba(255,255,255,0.02)',
-            padding: '20px',
-            borderRadius: '15px',
-            border: '1px solid rgba(255,255,255,0.05)'
-          }}>
-            {categories.map((cat) => (
-              <button 
-                key={cat.id}
-                aria-pressed={activeFilter === cat.id}
-                className="portfolio-filter"
-                onClick={() => setActiveFilter(cat.id)}
-                style={{
-                  padding: '8px 16px',
-                  background: activeFilter === cat.id ? cat.color : 'transparent',
-                  border: `1px solid ${activeFilter === cat.id ? cat.color : 'rgba(255,255,255,0.1)'}`,
-                  borderRadius: '30px',
-                  color: activeFilter === cat.id ? '#000' : '#aaa',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 'var(--tracking-tight)',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease'
-                }}
-                onMouseEnter={(e) => {
-                  if (activeFilter !== cat.id) {
-                    e.currentTarget.style.borderColor = cat.color;
-                    e.currentTarget.style.color = '#fff';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (activeFilter !== cat.id) {
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                    e.currentTarget.style.color = '#aaa';
-                  }
-                }}
-              >
-                {t(cat.labelKey)}
-              </button>
-            ))}
-          </div>
+        <motion.h2
+          className="portfolio-title"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+        >
+          {t('portfolio.title1', 'Our ')}<span style={{ color: activeColor }}>{t('portfolio.title2', 'Work')}</span>
+        </motion.h2>
+
+        <div className="portfolio-filters" role="group" aria-label={ar ? 'تصفية الأعمال' : 'Filter work'}>
+          {categories.map(cat => (
+            <button
+              key={cat.id}
+              type="button"
+              aria-pressed={activeFilter === cat.id}
+              className="portfolio-filter"
+              style={{ '--chip-color': cat.color }}
+              onClick={() => { setActiveFilter(cat.id); setExpanded(false); }}
+            >
+              {t(cat.labelKey)}
+            </button>
+          ))}
         </div>
 
-
-        <motion.div layout style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '2rem' }}>
+        <motion.div layout className="portfolio-grid">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {visibleProjects.map(project => (
               <motion.button
                 type="button"
                 layout
-                onClick={() => {
-                  if (project.youtubeId) {
-                    setCurrentVideo({ 
-                      id: project.youtubeId, 
-                      isVertical: project.isVertical,
-                      titleKey: project.titleKey,
-                      descKey: project.descKey 
-                    });
-                    setVideoModalOpen(true);
-                  } else if (project.categoryId === 'Brand Identity') {
-                    navigate('/brand-gallery');
-                  }
-                }}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
                 key={project.id}
-                className="ui-card portfolio-card"
-                style={{
-                  position: 'relative',
-                  height: '420px',
-                  overflow: 'hidden',
-                  borderRadius: '12px',
-                  cursor: 'pointer'
-                }}
+                className="portfolio-card"
+                onClick={() => openProject(project)}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3 }}
               >
-                <motion.div 
-                  whileHover={{ scale: 1.05, filter: 'grayscale(0%)' }}
-                  style={{
-                    width: '100%', height: '100%',
-                    background: `url(${project.img}) center/cover`,
-                    filter: 'grayscale(60%)',
-                    transition: 'filter 0.5s ease, transform 0.5s ease'
-                  }}
-                />
-                
-                {project.youtubeId && (
-                  <div style={{
-                    position: 'absolute',
-                    top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-                    width: '60px', height: '60px',
-                    borderRadius: '50%',
-                    background: 'rgba(0,0,0,0.5)',
-                    border: `1px solid var(--color-text)`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    zIndex: 2,
-                    pointerEvents: 'none',
-                    boxShadow: `0 0 20px rgba(255,255,255,0.2)`
-                  }}>
-                    <Play size={24} color="#fff" fill="#fff" style={{ marginLeft: '4px' }} />
-                  </div>
-                )}
-
-                <div style={{
-                  position: 'absolute',
-                  bottom: 0, left: 0, width: '100%',
-                  padding: '2.5rem 2rem 2rem 2rem',
-                  background: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%)',
-                  pointerEvents: 'none'
-                }}>
-                  <span style={{ color: activeFilter === 'Selected Works' ? 'var(--color-accent)' : activeColor, fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '2px', transition: 'color 0.3s ease' }}>
-                    {t(project.catLabelKey)}
-                  </span>
-                  <h3 style={{ fontSize: '1.6rem', marginTop: '0.5rem', color: '#fff', textShadow: '0 2px 10px rgba(0,0,0,0.8)' }}>
-                    {t(project.titleKey)}
-                  </h3>
-                </div>
+                <span className="portfolio-card__media">
+                  <img src={project.img} alt="" loading="lazy" decoding="async" />
+                  {project.youtubeId && <span className="portfolio-card__play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
+                </span>
+                <span className="portfolio-card__text">
+                  <span className="portfolio-card__cat">{t(project.catLabelKey)}</span>
+                  <span className="portfolio-card__title">{t(project.titleKey)}</span>
+                </span>
               </motion.button>
             ))}
           </AnimatePresence>
         </motion.div>
-        
+
+        {filteredProjects.length > visibleProjects.length && (
+          <div className="portfolio-more">
+            <button type="button" className="ui-button" onClick={() => setExpanded(true)}>
+              {ar ? `عرض المزيد (${filteredProjects.length - visibleProjects.length})` : `Show more (${filteredProjects.length - visibleProjects.length})`}
+            </button>
+          </div>
+        )}
+
         {filteredProjects.length === 0 && (
-          <motion.div 
-            initial={{ opacity: 0 }} 
-            animate={{ opacity: 1 }} 
-            style={{ textAlign: 'center', padding: '5rem 0', color: '#777' }}
-          >
-            <p style={{ fontSize: '1.2rem', textTransform: 'uppercase', letterSpacing: 'var(--tracking-wide)' }}>
-              {t('portfolio.empty', 'More projects coming soon...')}
-            </p>
-          </motion.div>
+          <p className="portfolio-empty">{t('portfolio.empty', 'More projects coming soon...')}</p>
         )}
       </div>
-      
-      <VideoModal 
-        isOpen={videoModalOpen} 
-        onClose={() => setVideoModalOpen(false)} 
-        youtubeId={currentVideo.id} 
+
+      <VideoModal
+        isOpen={videoModalOpen}
+        onClose={() => setVideoModalOpen(false)}
+        youtubeId={currentVideo.id}
         isVertical={currentVideo.isVertical}
         titleKey={currentVideo.titleKey}
         descKey={currentVideo.descKey}
