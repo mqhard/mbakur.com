@@ -1,39 +1,45 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 import VideoModal from './VideoModal';
 import { categoriesData, projectsData } from '../data/portfolioData';
 import { useMediaQuery } from '../lib/device';
 
-// Cards enter in reading order after a filter change; no reshuffling.
-const gridMotion = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-const cardMotion = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
-};
+const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.18 } };
 
 const Portfolio = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const ar = i18n.language === 'ar';
   const compact = useMediaQuery('(max-width: 600px)');
-  const [activeFilter, setActiveFilter] = useState('Selected Works');
+  const section = useRef(null);
+  const [openCategory, setOpenCategory] = useState(null);
   const [expanded, setExpanded] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [currentVideo, setCurrentVideo] = useState({ id: null, isVertical: false });
 
   const projects = projectsData;
-  // Only offer filters that have work behind them.
-  const categories = categoriesData.filter(c => c.id === 'Selected Works' || projects.some(p => p.categoryId === c.id));
-  const activeColor = categories.find(c => c.id === activeFilter)?.color || 'var(--color-accent)';
+  const inCategory = id => id === 'Selected Works' ? projects : projects.filter(p => p.categoryId === id);
+  // Only show categories that have work behind them.
+  const categories = categoriesData.filter(c => inCategory(c.id).length > 0);
+  const colorOf = id => categoriesData.find(c => c.id === id)?.color || 'var(--color-accent)';
+  const nameOf = c => c.id === 'Selected Works' ? (ar ? 'كل الأعمال' : 'All work') : t(c.labelKey);
+  const countLabel = n => ar ? `${n} ${n === 1 ? 'عمل' : n === 2 ? 'عملان' : n <= 10 ? 'أعمال' : 'عملًا'}` : `${n} ${n === 1 ? 'project' : 'projects'}`;
 
-  const filteredProjects = activeFilter === 'Selected Works'
-    ? projects
-    : projects.filter(p => p.categoryId === activeFilter);
+  const current = categories.find(c => c.id === openCategory);
+  const list = current ? inCategory(current.id) : [];
   const limit = compact ? 8 : 12;
-  const visibleProjects = expanded ? filteredProjects : filteredProjects.slice(0, limit);
+  const visibleProjects = expanded ? list : list.slice(0, limit);
+
+  const show = id => {
+    setOpenCategory(id);
+    setExpanded(false);
+    // Bring the section header into view when the switch happens below it.
+    const top = section.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) section.current.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
 
   const openProject = project => {
     if (project.youtubeId) {
@@ -45,7 +51,7 @@ const Portfolio = () => {
   };
 
   return (
-    <section className="section portfolio-section">
+    <section ref={section} className="section portfolio-section" style={{ '--cat': current ? colorOf(current.id) : 'var(--color-magenta)' }}>
       <div className="container">
         <motion.h2
           className="portfolio-title"
@@ -53,62 +59,69 @@ const Portfolio = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
-          {t('portfolio.title1', 'Our ')}<span className="portfolio-title__accent" style={{ color: activeColor }}>{t('portfolio.title2', 'Work')}</span>
+          {t('portfolio.title1', 'Our ')}<span className="portfolio-title__accent">{t('portfolio.title2', 'Work')}</span>
         </motion.h2>
 
-        <div className="portfolio-filters" role="group" aria-label={ar ? 'تصفية الأعمال' : 'Filter work'}>
-          {categories.map(cat => {
-            const active = activeFilter === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={active}
-                className="portfolio-filter"
-                onClick={e => {
-                  setActiveFilter(cat.id); setExpanded(false);
-                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-                }}
-              >
-                {active && <motion.span layoutId="portfolio-pill" className="portfolio-filter__pill" transition={{ type: 'spring', stiffness: 420, damping: 38 }} />}
-                <span className="portfolio-filter__label">{t(cat.labelKey)}</span>
-              </button>
-            );
-          })}
-        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          {!current ? (
+            <motion.div key="tiles" className="portfolio-tiles" {...fade}>
+              {categories.map(c => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`portfolio-tile${c.id === 'Selected Works' ? ' portfolio-tile--all' : ''}`}
+                  style={{ '--c': c.color }}
+                  onClick={() => show(c.id)}
+                >
+                  <img src={inCategory(c.id)[0].img} alt="" loading="lazy" decoding="async" />
+                  <span className="portfolio-tile__text">
+                    <span className="portfolio-tile__name">{nameOf(c)}</span>
+                    <span className="portfolio-tile__count">{countLabel(inCategory(c.id).length)}</span>
+                  </span>
+                </button>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div key={current.id} className="portfolio-category" {...fade}>
+              <div className="portfolio-category__bar">
+                <button type="button" className="ui-icon-button" onClick={() => show(null)} aria-label={ar ? 'رجوع إلى الأقسام' : 'Back to categories'}>
+                  {ar ? <ArrowRight size={20} /> : <ArrowLeft size={20} />}
+                </button>
+                <h3 className="portfolio-category__name">{nameOf(current)}</h3>
+                <span className="portfolio-category__count">{countLabel(list.length)}</span>
+              </div>
 
-        <motion.div key={activeFilter} className="portfolio-grid" initial="hidden" animate="show" variants={gridMotion}>
-          {visibleProjects.map(project => (
-            <motion.button
-              type="button"
-              key={project.id}
-              className="portfolio-card"
-              variants={cardMotion}
-              onClick={() => openProject(project)}
-            >
-              <span className="portfolio-card__media">
-                <img src={project.img} alt="" loading="lazy" decoding="async" />
-                {project.youtubeId && <span className="portfolio-card__play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
-              </span>
-              <span className="portfolio-card__text">
-                <span className="portfolio-card__cat">{t(project.catLabelKey)}</span>
-                <span className="portfolio-card__title">{t(project.titleKey)}</span>
-              </span>
-            </motion.button>
-          ))}
-        </motion.div>
+              <div className="portfolio-grid">
+                {visibleProjects.map(project => (
+                  <button
+                    type="button"
+                    key={project.id}
+                    className="portfolio-card"
+                    style={{ '--c': colorOf(project.categoryId) }}
+                    onClick={() => openProject(project)}
+                  >
+                    <span className="portfolio-card__media">
+                      <img src={project.img} alt="" loading="lazy" decoding="async" />
+                      {project.youtubeId && <span className="portfolio-card__play" aria-hidden="true"><Play size={18} fill="currentColor" /></span>}
+                    </span>
+                    <span className="portfolio-card__text">
+                      <span className="portfolio-card__cat">{t(project.catLabelKey)}</span>
+                      <span className="portfolio-card__title">{t(project.titleKey)}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
 
-        {filteredProjects.length > visibleProjects.length && (
-          <div className="portfolio-more">
-            <button type="button" className="ui-button" onClick={() => setExpanded(true)}>
-              {ar ? `عرض المزيد (${filteredProjects.length - visibleProjects.length})` : `Show more (${filteredProjects.length - visibleProjects.length})`}
-            </button>
-          </div>
-        )}
-
-        {filteredProjects.length === 0 && (
-          <p className="portfolio-empty">{t('portfolio.empty', 'More projects coming soon...')}</p>
-        )}
+              {list.length > visibleProjects.length && (
+                <div className="portfolio-more">
+                  <button type="button" className="ui-button" onClick={() => setExpanded(true)}>
+                    {ar ? `عرض المزيد (${list.length - visibleProjects.length})` : `Show more (${list.length - visibleProjects.length})`}
+                  </button>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <VideoModal
