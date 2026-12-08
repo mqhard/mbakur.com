@@ -8,9 +8,8 @@ import { BOTTOM_BAR_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '../lib/de
 const POSTER = '/hero-poster.jpg';
 
 const Hero = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const isRTL = i18n.language === 'ar';
   const touch = useMediaQuery(BOTTOM_BAR_QUERY);
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
   const [failed, setFailed] = useState(false);
@@ -68,57 +67,24 @@ const Hero = () => {
       <div className="container" style={{ position: 'relative', zIndex: 1, height: '100%' }}>
 
         {/* Bottom: Subtitle & Buttons */}
-        <div className="hero-content" style={{ position: 'absolute', bottom: '10vh', left: 0, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2.5rem', zIndex: 10 }}>
+        <div className="hero-content" style={{ position: 'absolute', bottom: '10vh', left: 0, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 10 }}>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
           >
-            <h2 style={{
-              fontSize: isRTL ? 'clamp(1.2rem, 2.2vw, 1.8rem)' : 'clamp(1rem, 2vw, 1.5rem)',
-              fontFamily: 'var(--font-secondary)',
-              fontWeight: isRTL ? 700 : 400,
-              color: 'var(--color-text)',
-              margin: 0,
-              letterSpacing: isRTL ? '0px' : '3px',
-              textShadow: '0 2px 10px rgba(0,0,0,0.8)'
-            }}>
-              {t('hero.subtitle')}
-            </h2>
+            <h2 className="hero-subtitle">{t('hero.subtitle')}</h2>
           </motion.div>
 
           <motion.div className="hero-actions"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.8 }}
-            style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}
           >
-            <button
-              className="ui-button ui-button--primary"
-              style={{
-                textShadow: 'none',
-                fontSize: isRTL ? '1.1rem' : '1rem',
-                minWidth: isRTL ? '280px' : 'auto',
-                letterSpacing: isRTL ? '0px' : '2px',
-                fontWeight: isRTL ? 800 : 600
-              }}
-              onClick={() => navigate('/creative-direction')}
-            >
+            <button className="ui-button ui-button--primary hero-cta" onClick={() => navigate('/creative-direction')}>
               {t('hero.btn_explore')}
             </button>
-            <button
-              className="ui-button ui-button--secondary"
-              onClick={() => navigate('/legacy')}
-              style={{
-              fontFamily: 'var(--font-primary)', textTransform: 'uppercase',
-              fontWeight: isRTL ? 800 : 600,
-              fontSize: isRTL ? '1.1rem' : '1rem',
-              letterSpacing: isRTL ? '0px' : '2px',
-              borderBottom: '1px solid var(--color-accent-dark)',
-              textShadow: '0 2px 5px rgba(0,0,0,0.5)',
-              paddingBottom: '5px',
-              cursor: 'pointer'
-            }}>
+            <button className="ui-button hero-cta hero-cta--outline" onClick={() => navigate('/legacy')}>
               {t('hero.btn_work')}
             </button>
           </motion.div>
