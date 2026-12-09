@@ -24,7 +24,6 @@ const Portfolio = () => {
   const inCategory = id => id === 'Selected Works' ? projects : projects.filter(p => p.categoryId === id);
   // Only show categories that have work behind them.
   const categories = categoriesData.filter(c => inCategory(c.id).length > 0);
-  const colorOf = id => categoriesData.find(c => c.id === id)?.color || 'var(--color-accent)';
   const nameOf = c => c.id === 'Selected Works' ? (ar ? 'كل الأعمال' : 'All work') : t(c.labelKey);
   const countLabel = n => ar ? `${n} ${n === 1 ? 'عمل' : n === 2 ? 'عملان' : n <= 10 ? 'أعمال' : 'عملًا'}` : `${n} ${n === 1 ? 'project' : 'projects'}`;
 
@@ -51,7 +50,7 @@ const Portfolio = () => {
   };
 
   return (
-    <section ref={section} className="section portfolio-section" style={{ '--cat': colorOf(current ? current.id : 'Selected Works') }}>
+    <section ref={section} className="section portfolio-section">
       <div className="container">
         <motion.h2
           className="portfolio-title"
@@ -70,7 +69,6 @@ const Portfolio = () => {
                   key={c.id}
                   type="button"
                   className={`portfolio-tile${c.id === 'Selected Works' ? ' portfolio-tile--all' : ''}`}
-                  style={{ '--c': c.color }}
                   onClick={() => show(c.id)}
                 >
                   <img src={inCategory(c.id)[0].img} alt="" loading="lazy" decoding="async" />
@@ -97,7 +95,6 @@ const Portfolio = () => {
                     type="button"
                     key={project.id}
                     className="portfolio-card"
-                    style={{ '--c': colorOf(project.categoryId) }}
                     onClick={() => openProject(project)}
                   >
                     <span className="portfolio-card__media">

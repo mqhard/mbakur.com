@@ -1,14 +1,14 @@
 export const categoriesData = [
-  { id: 'Selected Works', labelKey: 'portfolio.cat_selected', color: '#ff2e88' },
-  { id: 'Commercial Projects', labelKey: 'portfolio.cat_commercial', color: '#C5A059' },
-  { id: 'Brand Identity', labelKey: 'portfolio.cat_brandidentity', color: '#2fd8e6' },
-  { id: 'Creative Direction', labelKey: 'portfolio.cat_creative', color: '#FFB800' },
-  { id: 'Cinematography', labelKey: 'portfolio.cat_cinematography', color: '#ff5a36' },
-  { id: 'Videography', labelKey: 'portfolio.cat_videography', color: '#ff8a3d' },
-  { id: 'Photography', labelKey: 'portfolio.cat_photography', color: '#6ec8ff' },
-  { id: 'Post Production', labelKey: 'portfolio.cat_postproduction', color: '#4d9fff' },
-  { id: 'AI Production', labelKey: 'portfolio.cat_ai', color: '#a68bff' },
-  { id: 'Content CRM & Engagement', labelKey: 'portfolio.cat_crm', color: '#3ddc97' }
+  { id: 'Selected Works', labelKey: 'portfolio.cat_selected' },
+  { id: 'Commercial Projects', labelKey: 'portfolio.cat_commercial' },
+  { id: 'Brand Identity', labelKey: 'portfolio.cat_brandidentity' },
+  { id: 'Creative Direction', labelKey: 'portfolio.cat_creative' },
+  { id: 'Cinematography', labelKey: 'portfolio.cat_cinematography' },
+  { id: 'Videography', labelKey: 'portfolio.cat_videography' },
+  { id: 'Photography', labelKey: 'portfolio.cat_photography' },
+  { id: 'Post Production', labelKey: 'portfolio.cat_postproduction' },
+  { id: 'AI Production', labelKey: 'portfolio.cat_ai' },
+  { id: 'Content CRM & Engagement', labelKey: 'portfolio.cat_crm' }
 ];
 
 export const projectsData = [

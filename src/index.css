@@ -420,9 +420,13 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
 .ui-button--quiet { background: transparent; padding: 8px 12px; min-height: 44px; }
 .btn-primary::before, .btn-solid-magenta::before { display: none; }
 .ui-card { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); }
-.portfolio-section { padding-block: 4rem 3rem; background: var(--color-bg); }
+.portfolio-section {
+  /* One cinematic burgundy for every category: deep for washes, lighter tones where it is text. */
+  --wine-deep: #5c0f1e; --wine: #8f1d2f; --wine-display: #b23a4e; --wine-text: #c4566a;
+  padding-block: 4rem 3rem; background: var(--color-bg);
+}
 .portfolio-title { font-size: clamp(2.5rem, 5vw, 4rem); margin: 0 0 1.5rem; line-height: 1; }
-.portfolio-title__accent { color: var(--cat); transition: color .3s ease; }
+.portfolio-title__accent { color: var(--wine-display); }
 .portfolio-section .container { container-type: inline-size; }
 /* Every tile row has the same height; 'All work' spans columns instead of being a shorter strip. */
 .portfolio-tiles {
@@ -437,18 +441,19 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
 .portfolio-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .portfolio-tile::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--c) 72%, #000) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,.1) 100%);
+  background: linear-gradient(to top, rgba(92, 15, 30, .95) 0%, rgba(92, 15, 30, .5) 42%, rgba(0, 0, 0, .1) 100%);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, .45);
 }
 .portfolio-tile__text { position: absolute; inset-inline: 16px; bottom: 14px; z-index: 1; display: grid; gap: 2px; }
 .portfolio-tile__name { font-size: clamp(1rem, .9rem + .5vw, 1.35rem); font-weight: 800; line-height: 1.25; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 .portfolio-tile__count { font-size: .85rem; font-weight: 600; opacity: .9; }
 .portfolio-tile--all { grid-column: span 2; }
-.portfolio-tile--all::after { background: linear-gradient(to right, color-mix(in srgb, var(--c) 75%, #000), rgba(0,0,0,.5)); }
-html[dir="rtl"] .portfolio-tile--all::after { background: linear-gradient(to left, color-mix(in srgb, var(--c) 75%, #000), rgba(0,0,0,.5)); }
+.portfolio-tile--all::after { background: linear-gradient(to right, rgba(92, 15, 30, .95), rgba(92, 15, 30, .35) 70%, rgba(0, 0, 0, .15)); box-shadow: inset 0 0 70px rgba(0, 0, 0, .45); }
+html[dir="rtl"] .portfolio-tile--all::after { background: linear-gradient(to left, rgba(92, 15, 30, .95), rgba(92, 15, 30, .35) 70%, rgba(0, 0, 0, .15)); }
 .portfolio-tile--all .portfolio-tile__name { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.7rem); }
 .portfolio-category { display: grid; gap: 20px; }
-.portfolio-category__bar { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 2px solid var(--cat); }
-.portfolio-category__name { margin: 0; color: var(--cat); font-size: clamp(1.25rem, 1.1rem + .7vw, 1.8rem); line-height: 1.2; }
+.portfolio-category__bar { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 2px solid var(--wine); }
+.portfolio-category__name { margin: 0; color: var(--wine-display); font-size: clamp(1.25rem, 1.1rem + .7vw, 1.8rem); line-height: 1.2; }
 .portfolio-category__count { margin-inline-start: auto; color: var(--color-text-muted); font-size: .9rem; font-weight: 600; white-space: nowrap; }
 
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -463,7 +468,7 @@ html[dir="rtl"] .portfolio-tile--all::after { background: linear-gradient(to lef
   display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.6);
 }
 .portfolio-card__text { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
-.portfolio-card__cat { color: var(--c, var(--color-accent)); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portfolio-card__cat { color: var(--wine-text); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html[lang="ar"] .portfolio-card__cat { font-size: .82rem; letter-spacing: 0; }
 .portfolio-card__title {
   font-family: var(--font-primary); font-size: clamp(.95rem, .85rem + .4vw, 1.2rem); font-weight: 700; line-height: 1.35;
