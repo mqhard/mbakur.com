@@ -438,7 +438,7 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
   position: relative; height: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer;
   background: #111; color: #fff; text-align: start; font-family: var(--font-primary);
 }
-.portfolio-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.62) contrast(1.12) saturate(.85); transition: transform .5s ease; }
+.portfolio-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.9) contrast(1.05); transition: transform .5s ease; }
 .portfolio-tile::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(to top, rgba(42, 1, 3, .98) 0%, rgba(90, 6, 10, .72) 45%, rgba(10, 0, 1, .35) 100%);

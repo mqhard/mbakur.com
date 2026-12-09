@@ -1,14 +1,14 @@
 export const categoriesData = [
-  { id: 'Selected Works', labelKey: 'portfolio.cat_selected' },
-  { id: 'Commercial Projects', labelKey: 'portfolio.cat_commercial' },
-  { id: 'Brand Identity', labelKey: 'portfolio.cat_brandidentity' },
+  { id: 'Selected Works', labelKey: 'portfolio.cat_selected', cover: '/images/portfolio/covers/all.webp' },
+  { id: 'Commercial Projects', labelKey: 'portfolio.cat_commercial', cover: '/images/portfolio/covers/commercial.webp' },
+  { id: 'Brand Identity', labelKey: 'portfolio.cat_brandidentity', cover: '/images/portfolio/covers/branding.webp' },
   { id: 'Creative Direction', labelKey: 'portfolio.cat_creative' },
   { id: 'Cinematography', labelKey: 'portfolio.cat_cinematography' },
-  { id: 'Videography', labelKey: 'portfolio.cat_videography' },
+  { id: 'Videography', labelKey: 'portfolio.cat_videography', cover: '/images/portfolio/covers/videography.webp' },
   { id: 'Photography', labelKey: 'portfolio.cat_photography' },
-  { id: 'Post Production', labelKey: 'portfolio.cat_postproduction' },
-  { id: 'AI Production', labelKey: 'portfolio.cat_ai' },
-  { id: 'Content CRM & Engagement', labelKey: 'portfolio.cat_crm' }
+  { id: 'Post Production', labelKey: 'portfolio.cat_postproduction', cover: '/images/portfolio/covers/postproduction.webp' },
+  { id: 'AI Production', labelKey: 'portfolio.cat_ai', cover: '/images/portfolio/covers/ai.webp' },
+  { id: 'Content CRM & Engagement', labelKey: 'portfolio.cat_crm', cover: '/images/portfolio/covers/engagement.webp' }
 ];
 
 export const projectsData = [

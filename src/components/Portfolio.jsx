@@ -71,7 +71,7 @@ const Portfolio = () => {
                   className={`portfolio-tile${c.id === 'Selected Works' ? ' portfolio-tile--all' : ''}`}
                   onClick={() => show(c.id)}
                 >
-                  <img src={inCategory(c.id)[0].img} alt="" loading="lazy" decoding="async" />
+                  <img src={c.cover || inCategory(c.id)[0].img} alt="" loading="lazy" decoding="async" />
                   <span className="portfolio-tile__text">
                     <span className="portfolio-tile__name">{nameOf(c)}</span>
                     <span className="portfolio-tile__count">{countLabel(inCategory(c.id).length)}</span>
