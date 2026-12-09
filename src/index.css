@@ -17,6 +17,8 @@
   --color-glass: rgba(255, 255, 255, 0.03);
   --color-glass-border: rgba(255, 255, 255, 0.1);
   --color-neon-glow: 0 0 10px rgba(255, 0, 127, 0.5), 0 0 20px rgba(255, 69, 0, 0.3);
+  /* Cinema red shared by the portfolio and expertise: deep for washes, brighter tones where it is text. */
+  --wine-deep: #2a0103; --wine: #7a0a10; --wine-display: #c01c25; --wine-text: #e5383b;
   
   --font-primary: 'Outfit', sans-serif;
   --font-secondary: 'Space Grotesk', sans-serif;
@@ -421,12 +423,14 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
 .btn-primary::before, .btn-solid-magenta::before { display: none; }
 .ui-card { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); }
 .portfolio-section {
-  /* One cinema red for every category: deep for washes, brighter tones where it is text. */
-  --wine-deep: #2a0103; --wine: #7a0a10; --wine-display: #c01c25; --wine-text: #e5383b;
   padding-block: 4rem 3rem; background: var(--color-bg);
 }
 .portfolio-title { font-size: clamp(2.5rem, 5vw, 4rem); margin: 0 0 1.5rem; line-height: 1; }
 .portfolio-title__accent { color: var(--wine-display); }
+.expertise-intro__glow { background: radial-gradient(circle, rgba(155, 13, 20, .28) 0%, rgba(0, 0, 0, 0) 70%); }
+.expertise-intro__title::after { content: ""; display: block; width: 56px; height: 3px; margin: 1rem auto 0; border-radius: 2px; background: var(--wine-display); }
+.expertise-intro .ui-button svg { color: var(--wine-text); }
+@media (hover: hover) { .expertise-intro .ui-button:hover { border-color: var(--wine-display); } }
 .portfolio-section .container { container-type: inline-size; }
 /* Every tile row has the same height; 'All work' spans columns instead of being a shorter strip. */
 .portfolio-tiles {

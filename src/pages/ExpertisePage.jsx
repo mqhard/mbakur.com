@@ -42,15 +42,16 @@ const ExpertisePage = ({ isEmbedded = false }) => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          className="expertise-intro"
           style={{ textAlign: 'center', margin: isEmbedded ? '2rem 0 5rem 0' : '10vh 0', position: 'relative' }}
         >
-          <div style={{
+          <div className="expertise-intro__glow" style={{
             position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-            width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(255,0,127,0.15) 0%, rgba(0,0,0,0) 70%)',
+            width: '300px', height: '300px',
             filter: 'blur(40px)', zIndex: 0
           }} />
 
-          <h1 style={{ fontSize: 'clamp(3rem, 6vw, 5rem)', marginBottom: '1.5rem', position: 'relative', zIndex: 1 }}>
+          <h1 className="expertise-intro__title" style={{ fontSize: 'clamp(3rem, 6vw, 5rem)', marginBottom: '1.5rem', position: 'relative', zIndex: 1 }}>
             {data.title}
           </h1>
           <p style={{ fontSize: 'clamp(1.2rem, 2vw, 1.5rem)', color: 'var(--color-text-muted)', maxWidth: '800px', margin: '0 auto', lineHeight: 1.6, position: 'relative', zIndex: 1 }}>
