@@ -479,7 +479,7 @@ html[lang="ar"] .portfolio-card__cat { font-size: .82rem; letter-spacing: 0; }
 .portfolio-more { display: flex; justify-content: center; margin-top: 2rem; }
 .portfolio-empty { text-align: center; padding: 4rem 0; color: var(--color-text-muted); }
 @media (min-width: 1280px) { .portfolio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 601px) and (max-width: 1023px) { .portfolio-tiles { --cols: 3; } .portfolio-tile--all { grid-column: 1 / -1; grid-row: span 2; } }
+@media (min-width: 601px) and (max-width: 1023px) { .portfolio-tiles { --cols: 3; } .portfolio-tile--all { grid-column: 1 / -1; } .portfolio-tile--all img { object-position: 20% 40%; } }
 .page-context-actions { padding: 16px 5%; position: relative; z-index: 20; }
 .hero-section { height: 100vh; height: 100svh; min-height: 480px; }
 @media (hover: none) and (pointer: coarse), (max-width: 860px) {
