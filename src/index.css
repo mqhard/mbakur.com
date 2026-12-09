@@ -431,6 +431,14 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
 .expertise-intro__title::after { content: ""; display: block; width: 56px; height: 3px; margin: 1rem auto 0; border-radius: 2px; background: var(--wine-display); }
 .expertise-intro .ui-button svg { color: var(--wine-text); }
 @media (hover: hover) { .expertise-intro .ui-button:hover { border-color: var(--wine-display); } }
+/* Let's talk: the shared button/card tokens switch to cinema red inside this panel only. */
+.contact-panel {
+  --ui-action: var(--wine-display); --ui-action-ink: #fff;
+  border-color: rgba(192, 28, 37, .35);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(122, 10, 16, .22), rgba(0, 0, 0, 0) 60%), var(--ui-surface);
+}
+.contact-panel__title { margin-bottom: 1.25rem; }
+.contact-panel__title::after { content: ""; display: block; width: 56px; height: 3px; margin-top: .75rem; border-radius: 2px; background: var(--wine-display); }
 .portfolio-section .container { container-type: inline-size; }
 /* Every tile row has the same height; 'All work' spans columns instead of being a shorter strip. */
 .portfolio-tiles {
