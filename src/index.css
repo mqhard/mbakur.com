@@ -445,8 +445,7 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
   max-width: 1200px; margin-inline: auto;
   padding-inline: max(clamp(16px, 3vw, 48px), env(safe-area-inset-left, 0px)) max(clamp(16px, 3vw, 48px), env(safe-area-inset-right, 0px));
 }
-.site-footer__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); max-width: 720px; justify-items: center; text-align: center; }
-.site-footer__brand { grid-column: 1 / -1; }
+.site-footer__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 40px); max-width: 720px; justify-items: center; text-align: center; }
 .site-footer__name {
   margin: 0; font-family: var(--font-name); font-weight: var(--font-name-weight); font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
   line-height: 1.15; letter-spacing: .08em; text-transform: uppercase; color: #fff;
@@ -457,10 +456,9 @@ html[lang="ar"] .site-footer__name { font-family: var(--font-name-ar); font-weig
 .site-footer__tagline::after { content: ""; display: block; width: 56px; height: 3px; margin: 1.25rem auto 0; border-radius: 2px; background: var(--wine-display); }
 .site-footer__heading { margin: 0 0 .75rem; color: var(--wine-text); font-family: var(--font-primary); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 html[lang="ar"] .site-footer__heading { font-size: .95rem; letter-spacing: 0; }
-.site-footer__list { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; gap: 2px; }
+.site-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(16px, 3vw, 28px); }
 .site-footer__list a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #d0d0d6; font-size: 1rem; text-decoration: none; transition: color .2s ease; }
 .site-footer__list svg { color: var(--wine-text); flex: none; }
-.site-footer__social { grid-column: 1 / -1; }
 .site-footer__icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 44px); gap: clamp(8px, 2vw, 14px); justify-content: center; }
 .site-footer__icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); color: #d0d0d6; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
 .site-footer__icons a:focus-visible { outline: 2px solid var(--wine-text); outline-offset: 3px; }
@@ -471,7 +469,7 @@ html[lang="ar"] .site-footer__heading { font-size: .95rem; letter-spacing: 0; }
 .site-footer__bottom p { margin: 0; }
 .site-footer__bottom span { color: #fff; }
 @media (hover: hover) { .site-footer__list a:hover { color: #fff; } .site-footer__icons a:hover { color: #fff; border-color: var(--wine-display); background: rgba(192, 28, 37, .15); } }
-@media (max-width: 359px) { .site-footer__inner { grid-template-columns: minmax(0, 1fr); } .site-footer__icons { grid-template-columns: repeat(3, 44px); } }
+@media (max-width: 359px) { .site-footer__icons { grid-template-columns: repeat(3, 44px); } }
 .portfolio-section .container { container-type: inline-size; }
 /* Every tile row has the same height; 'All work' spans columns instead of being a shorter strip. */
 .portfolio-tiles {

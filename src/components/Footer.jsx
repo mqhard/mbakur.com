@@ -51,7 +51,7 @@ const Footer = () => {
         </div>
 
         <div className="site-footer__social">
-          <h2 className="site-footer__heading">{ar ? 'تابعني' : 'Follow'}</h2>
+          <h2 className="site-footer__heading">{ar ? 'تابعني' : 'Follow me'}</h2>
           <ul className="site-footer__icons">
             {SOCIAL.map(({ label, href, Icon }) => (
               <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><Icon size={20} /></a></li>
