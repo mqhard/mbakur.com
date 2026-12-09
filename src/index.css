@@ -423,9 +423,15 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
 .portfolio-section { padding-block: 4rem 3rem; background: var(--color-bg); }
 .portfolio-title { font-size: clamp(2.5rem, 5vw, 4rem); margin: 0 0 1.5rem; line-height: 1; }
 .portfolio-title__accent { color: var(--cat); transition: color .3s ease; }
-.portfolio-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.portfolio-section .container { container-type: inline-size; }
+/* Every tile row has the same height; 'All work' spans columns instead of being a shorter strip. */
+.portfolio-tiles {
+  --cols: 4; --gap: 16px; --ratio: .75;
+  display: grid; gap: var(--gap); grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--ratio));
+}
 .portfolio-tile {
-  position: relative; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer;
+  position: relative; height: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer;
   background: #111; color: #fff; text-align: start; font-family: var(--font-primary);
 }
 .portfolio-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -436,7 +442,7 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
 .portfolio-tile__text { position: absolute; inset-inline: 16px; bottom: 14px; z-index: 1; display: grid; gap: 2px; }
 .portfolio-tile__name { font-size: clamp(1rem, .9rem + .5vw, 1.35rem); font-weight: 800; line-height: 1.25; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 .portfolio-tile__count { font-size: .85rem; font-weight: 600; opacity: .9; }
-.portfolio-tile--all { grid-column: 1 / -1; aspect-ratio: auto; min-height: 120px; }
+.portfolio-tile--all { grid-column: span 2; }
 .portfolio-tile--all::after { background: linear-gradient(to right, color-mix(in srgb, var(--c) 75%, #000), rgba(0,0,0,.5)); }
 html[dir="rtl"] .portfolio-tile--all::after { background: linear-gradient(to left, color-mix(in srgb, var(--c) 75%, #000), rgba(0,0,0,.5)); }
 .portfolio-tile--all .portfolio-tile__name { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.7rem); }
@@ -457,15 +463,16 @@ html[dir="rtl"] .portfolio-tile--all::after { background: linear-gradient(to lef
   display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.6);
 }
 .portfolio-card__text { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
-.portfolio-card__cat { color: var(--c, var(--color-accent)); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.portfolio-card__cat { color: var(--c, var(--color-accent)); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html[lang="ar"] .portfolio-card__cat { font-size: .82rem; letter-spacing: 0; }
 .portfolio-card__title {
   font-family: var(--font-primary); font-size: clamp(.95rem, .85rem + .4vw, 1.2rem); font-weight: 700; line-height: 1.35;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em;
 }
 .portfolio-more { display: flex; justify-content: center; margin-top: 2rem; }
 .portfolio-empty { text-align: center; padding: 4rem 0; color: var(--color-text-muted); }
 @media (min-width: 1280px) { .portfolio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 601px) and (max-width: 1023px) { .portfolio-tiles { --cols: 3; } .portfolio-tile--all { grid-column: 1 / -1; } }
 .page-context-actions { padding: 16px 5%; position: relative; z-index: 20; }
 .hero-section { height: 100vh; height: 100svh; min-height: 480px; }
 @media (hover: none) and (pointer: coarse), (max-width: 860px) {
@@ -502,8 +509,7 @@ html[lang="ar"] .hero-cta { letter-spacing: 0; font-size: clamp(1rem, .92rem + .
   .hero-actions { grid-template-columns: 1fr; width: min(100%, 420px); gap: 12px; }
   .section { padding-block: 4rem; }
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .portfolio-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .portfolio-tile:not(.portfolio-tile--all) { aspect-ratio: 1; }
+  .portfolio-tiles { --cols: 2; --gap: 12px; --ratio: 1; }
   .portfolio-tile__text { inset-inline: 12px; bottom: 12px; }
   .portfolio-card__text { padding: 10px 12px 12px; gap: 4px; }
   .portfolio-card__play { width: 34px; height: 34px; inset-block-end: 8px; inset-inline-end: 8px; }
