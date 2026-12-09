@@ -450,8 +450,8 @@ html[lang="ar"] .site-header__brand { font-family: var(--font-name-ar); font-wei
 .portfolio-tile--all { grid-column: span 2; }
 /* The cover's portrait sits on the left: keep the face in frame and wash only from the bottom so it stays lit in both languages. */
 .portfolio-tile--all img { object-position: 20% 8%; }
-/* In English the label sits on the left, so mirror the cover to keep the face on the opposite side. */
-html:not([dir="rtl"]) .portfolio-tile--all img { scale: -1 1; }
+/* The portrait is on the left of the cover, so this label stays on the right in both languages. */
+.portfolio-tile--all .portfolio-tile__text { left: auto; right: 16px; text-align: right; }
 .portfolio-tile--all .portfolio-tile__name { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.7rem); }
 .portfolio-category { display: grid; gap: 20px; }
 .portfolio-category__bar { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 2px solid var(--wine); }
@@ -479,7 +479,7 @@ html[lang="ar"] .portfolio-card__cat { font-size: .82rem; letter-spacing: 0; }
 .portfolio-more { display: flex; justify-content: center; margin-top: 2rem; }
 .portfolio-empty { text-align: center; padding: 4rem 0; color: var(--color-text-muted); }
 @media (min-width: 1280px) { .portfolio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 601px) and (max-width: 1023px) { .portfolio-tiles { --cols: 3; } .portfolio-tile--all { grid-column: 1 / -1; } }
+@media (min-width: 601px) and (max-width: 1023px) { .portfolio-tiles { --cols: 3; } .portfolio-tile--all { grid-column: 1 / -1; grid-row: span 2; } }
 .page-context-actions { padding: 16px 5%; position: relative; z-index: 20; }
 .hero-section { height: 100vh; height: 100svh; min-height: 480px; }
 @media (hover: none) and (pointer: coarse), (max-width: 860px) {
