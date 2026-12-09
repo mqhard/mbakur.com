@@ -207,7 +207,7 @@ const ProudProjects = () => {
 
             <button
               style={{ marginTop: '3rem', background: 'transparent', border: '1px solid #00ffff', color: '#00ffff', padding: '1rem 2.5rem', borderRadius: '30px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 'var(--tracking-tight)', cursor: 'pointer', transition: 'all 0.3s' }}
-              onClick={() => window.open('https://instagram.com/mbakur', '_blank')}
+              onClick={() => window.open('https://www.instagram.com/mbakur.co', '_blank')}
               onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(0,255,255,0.1)'; e.currentTarget.style.boxShadow = '0 0 15px rgba(0,255,255,0.4)'; }}
               onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.boxShadow = 'none'; }}
             >

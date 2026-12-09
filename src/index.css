@@ -460,14 +460,18 @@ html[lang="ar"] .site-footer__heading { font-size: .95rem; letter-spacing: 0; }
 .site-footer__list { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; gap: 2px; }
 .site-footer__list a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #d0d0d6; font-size: 1rem; text-decoration: none; transition: color .2s ease; }
 .site-footer__list svg { color: var(--wine-text); flex: none; }
+.site-footer__social { grid-column: 1 / -1; }
+.site-footer__icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 44px); gap: clamp(8px, 2vw, 14px); justify-content: center; }
+.site-footer__icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); color: #d0d0d6; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
+.site-footer__icons a:focus-visible { outline: 2px solid var(--wine-text); outline-offset: 3px; }
 .site-footer__bottom {
   margin-top: clamp(40px, 5vw, 64px); padding-block: 20px; border-top: 1px solid rgba(255, 255, 255, .08);
   display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--color-text-muted); font-size: .85rem;
 }
 .site-footer__bottom p { margin: 0; }
 .site-footer__bottom span { color: #fff; }
-@media (hover: hover) { .site-footer__list a:hover { color: #fff; } }
-@media (max-width: 359px) { .site-footer__inner { grid-template-columns: minmax(0, 1fr); } }
+@media (hover: hover) { .site-footer__list a:hover { color: #fff; } .site-footer__icons a:hover { color: #fff; border-color: var(--wine-display); background: rgba(192, 28, 37, .15); } }
+@media (max-width: 359px) { .site-footer__inner { grid-template-columns: minmax(0, 1fr); } .site-footer__icons { grid-template-columns: repeat(3, 44px); } }
 .portfolio-section .container { container-type: inline-size; }
 /* Every tile row has the same height; 'All work' spans columns instead of being a shorter strip. */
 .portfolio-tiles {

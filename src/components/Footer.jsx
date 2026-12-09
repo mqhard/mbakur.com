@@ -2,17 +2,19 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mail } from 'lucide-react';
 
-const InstagramIcon = ({ size }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-  </svg>
+const icon = children => ({ size }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
 
 const EMAIL = 'art@mbakur.com';
-// Only accounts with a real address are listed; add others here when they exist.
-const SOCIAL = [{ label: 'Instagram', handle: '@mbakur', href: 'https://instagram.com/mbakur', Icon: InstagramIcon }];
+const SOCIAL = [
+  { label: 'Instagram', href: 'https://www.instagram.com/mbakur.co', Icon: icon(<><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></>) },
+  { label: 'YouTube', href: 'https://www.youtube.com/@mbakur-co', Icon: icon(<><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" /><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" /></>) },
+  { label: 'X', href: 'https://x.com/mbakurco', Icon: icon(<><path d="M4 4l11.7 16H20L8.3 4z" /><path d="M4 20l6.8-6.8M13.2 10.8L20 4" /></>) },
+  { label: 'Threads', href: 'https://www.threads.com/@mbakur.co', Icon: icon(<path d="M18.5 7.5C17.3 4.6 15 3 12 3 7 3 4 6.6 4 12s3 9 8 9c4 0 7-2.4 7-6 0-3-2.3-4.8-5.5-4.8-2.6 0-4.5 1.4-4.5 3.3 0 1.7 1.4 2.8 3.2 2.8 2.7 0 4.3-2 4.3-5.6l-.1-1.7" />) },
+  { label: 'Facebook', href: 'https://www.facebook.com/share/1DoEQcdAQu/', Icon: icon(<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />) },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mohammed-bakur-082773331', Icon: icon(<><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>) },
+];
 
 const Footer = () => {
   const { t, i18n } = useTranslation();
@@ -45,8 +47,14 @@ const Footer = () => {
           <h2 className="site-footer__heading">{ar ? 'تواصل' : 'Contact'}</h2>
           <ul className="site-footer__list">
             <li><a href={`mailto:${EMAIL}`}><Mail size={18} aria-hidden="true" /><span dir="ltr">{EMAIL}</span></a></li>
-            {SOCIAL.map(({ label, handle, href, Icon }) => (
-              <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} ${handle}`}><Icon size={18} /><span dir="ltr">{handle}</span></a></li>
+          </ul>
+        </div>
+
+        <div className="site-footer__social">
+          <h2 className="site-footer__heading">{ar ? 'تابعني' : 'Follow'}</h2>
+          <ul className="site-footer__icons">
+            {SOCIAL.map(({ label, href, Icon }) => (
+              <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><Icon size={20} /></a></li>
             ))}
           </ul>
         </div>
