@@ -51,3 +51,8 @@ html[lang="en"] :is(.id-colors, .id-fonts, .id-apps) > * { text-align: left; }
   .id-colors div { min-height: 170px; }
 }
 .id-sec + .invite { margin-top: clamp(60px, 8vw, 110px); }
+
+/* تصنيفات قادمة (is-next): تظهر للزوار بكلمة «قريباً» لين يوصلها أول عمل */
+.is-next .slot { display: block; font-family: var(--font-display); font-size: 15px; font-weight: 500; color: var(--accent); }
+.room__index li.is-next small { color: var(--accent); }
+.room--known :is(.is-next .slot, .room__index li.is-next small) { color: #9a4a0d; }
