@@ -1,8 +1,13 @@
 Options -Indexes
 
+<IfModule mod_dir.c>
+  # الموقع الجديد يوقف هذا الإعداد، ونحتاجه هنا عشان يفتح mbakur.com/old
+  DirectorySlash On
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
+  RewriteBase /old/
 
   # Allow ACME / security.txt and other well-known files
   RewriteRule ^\.well-known/ - [L]
@@ -24,10 +29,12 @@ Options -Indexes
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+  RewriteRule . /old/index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
+  # نسخة أرشيف: لا تظهر في محركات البحث
+  Header always set X-Robots-Tag "noindex"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), magnetometer=(), gyroscope=(), accelerometer=()"

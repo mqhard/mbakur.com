@@ -1,8 +1,8 @@
-name: Deploy to Hostinger
+name: Deploy old site to /old
 
 on:
   push:
-    branches: [ main ]
+    branches: [ old ]
 
 jobs:
   web-deploy:
@@ -29,4 +29,4 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: ./dist/
-        server-dir: /domains/mbakur.com/public_html/
+        server-dir: /domains/mbakur.com/public_html/old/

@@ -35,8 +35,8 @@ export default function Login({ isModal = false, onClose }) {
     event.preventDefault(); setBusy(true); setNotice(null);
     try {
       let result;
-      if (mode === 'reset') result = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
-      else if (mode === 'signup') result = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${window.location.origin}/dashboard` } });
+      if (mode === 'reset') result = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/old/reset-password` });
+      else if (mode === 'signup') result = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${window.location.origin}/old/dashboard` } });
       else result = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (result.error) throw result.error;
       if (mode === 'login' || (mode === 'signup' && result.data?.session)) { navigate('/dashboard'); onClose?.(); }
