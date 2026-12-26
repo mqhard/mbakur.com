@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "rm" : "motion");</script>
+  <title>احجز استشارة | محمد بكر</title>
+  <meta name="description" content="احجز استشارة مع محمد بكر، أو أرسل التحدي الذي تواجهه.">
+  <link rel="alternate" hreflang="ar" href="https://mbakur.com/contact">
+  <link rel="alternate" hreflang="en" href="https://mbakur.com/en/contact">
+  <link rel="alternate" hreflang="x-default" href="https://mbakur.com/contact">
+  <link rel="canonical" href="https://mbakur.com/contact">
+  <meta name="theme-color" content="#141931">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">انتقل إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="محمد بكر — الرئيسية"><span class="brand__mark">م</span>محمد بكر</a>
+      <nav class="nav" aria-label="القائمة الرئيسية"><a class="lang-switch" href="en/contact.html" hreflang="en" lang="en">EN</a>
+        <a href="work.html">الأعمال</a>
+        <a href="index.html#pillars">المحاور</a>
+        <a href="index.html#about">من أنا</a>
+        <a href="q.html">عن كيو</a>
+        <a class="btn btn--ghost" href="https://wa.me/966578077563" rel="noopener">واتساب</a>
+      </nav>
+      <button class="nav-toggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow reveal">جلسة تعارف · 20 دقيقة</p>
+        <h1 class="reveal" data-delay="1">وش التحدي اللي قدامكم؟</h1>
+        <p class="reveal" data-delay="2">اكتبه هنا، وأرجع لك بموعد للجلسة. ما تحتاج حساباً، والميزانية اختيارية.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="wrap">
+        <form class="form reveal" data-form action="send.php" method="post">
+          <input type="hidden" name="form" value="contact">
+          <div class="field"><label for="c-name">الاسم</label><input id="c-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="c-org">الجهة</label><input id="c-org" name="organization" required autocomplete="organization"></div>
+          <div class="field"><label for="c-role">المنصب</label><input id="c-role" name="role" required autocomplete="organization-title"></div>
+          <div class="field"><label for="c-phone">الجوال</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
+          <div class="field full"><label for="c-email">البريد</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field full">
+            <label>ما تحتاجونه</label>
+            <div class="checks">
+              <label><input type="checkbox" name="needs[]" value="الاستراتيجية"> الاستراتيجية</label>
+              <label><input type="checkbox" name="needs[]" value="الاتصال الإبداعي"> الاتصال الإبداعي</label>
+              <label><input type="checkbox" name="needs[]" value="الإنتاج والتنفيذ"> الإنتاج والتنفيذ</label>
+              <label><input type="checkbox" name="needs[]" value="الظهور والقياس"> الظهور والقياس</label>
+              <label><input type="checkbox" name="needs[]" value="تشخيص"> مو متأكدين، نحتاج تشخيص</label>
+            </div>
+          </div>
+          <div class="field full"><label for="c-challenge">وش التحدي؟</label><textarea id="c-challenge" name="challenge" required></textarea></div>
+          <div class="field"><label for="c-when">متى تبون تبدؤون؟</label>
+            <select id="c-when" name="start"><option>خلال شهر</option><option>من شهر إلى ثلاثة</option><option>لاحقاً</option></select>
+          </div>
+          <div class="field"><label for="c-budget">الميزانية التقريبية (اختياري)</label>
+            <select id="c-budget" name="budget"><option value="">أفضّل ما أحدد الآن</option><option>أقل من 25 ألف ريال</option><option>من 25 إلى 75 ألف ريال</option><option>من 75 إلى 200 ألف ريال</option><option>أكثر من 200 ألف ريال</option></select>
+          </div>
+          <div class="field full"><label for="c-source">كيف عرفتنا؟</label>
+            <select id="c-source" name="source"><option>لينكدإن</option><option>إنستغرام</option><option>إكس</option><option>يوتيوب</option><option>ترشيح من شخص</option><option>بحث</option><option>غير ذلك</option></select>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent full"><input type="checkbox" name="consent" required> أوافق على استخدام بياناتي للتواصل معي بخصوص طلبي فقط، كما في <a href="privacy.html" style="text-decoration:underline">سياسة الخصوصية</a>.</label>
+          <div class="full"><button class="btn" type="submit">أرسل التحدي</button> <span class="form-note"></span></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> محمد بكر · الرياض</span>
+        <span><a href="mailto:art@mbakur.com">art@mbakur.com</a> · <a href="privacy.html">الخصوصية</a></span>
+      </div>
+    </div>
+  </footer>
+  <nav class="tabbar" aria-label="التنقل في الجوال"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a><a href="work.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>الأعمال</a><a href="index.html#pillars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9M10 20V5M16 20v-8M22 20H2"/></svg>المحاور</a><a href="q.html" aria-label="كيو"><img src="assets/img/q-emblem.webp" width="48" height="48" alt="" style="width:48px;height:48px;margin:-2px auto"></a><a class="tabbar__cta" data-booking href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>احجز</a></nav>
+  <script src="assets/js/vendor/lenis.min.js" defer></script><script src="assets/js/main.js" defer></script>
+</body>
+</html>

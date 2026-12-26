@@ -1,0 +1,53 @@
+/* أعمال الهوية: لوحة العلامة داخل غرفة «يُعرَف» في work.html، وصفحات الهويات مثل work/samt.html */
+.board--work .board__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.board--work .construct { z-index: 1; }
+.board--work .construct * { stroke-width: 1; }
+.board__brand { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 22px; font-family: var(--font-display); font-size: clamp(30px, 3vw, 44px); font-weight: 700; line-height: 1.4; }
+.board__tag { padding: 4px 14px; border: 1px solid #b35a14; border-radius: 99px; color: #9a4a0d; font-family: var(--font-body); font-size: 14px; font-weight: 500; }
+.board--work .board__desc { margin-top: 10px; font-size: 17px; line-height: 1.8; }
+.board--work .board__role { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.board--work .board__kit { flex-wrap: wrap; }
+.board--work .board__chips i { width: 34px; height: 34px; border: 1px solid rgba(20, 25, 49, .16); }
+.board--work .board__chips i:nth-child(1) { background: #1a1c1d; }
+.board--work .board__chips i:nth-child(2) { background: #c6725b; }
+.board--work .board__chips i:nth-child(3) { background: #e4d6ba; }
+.board__fonts { font-size: 15px; font-weight: 500; }
+.board--work .btn { margin-top: 24px; }
+.board__apps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: 3px; }
+.board__apps img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* صفحة الهوية */
+.id-cover { overflow: hidden; border-radius: var(--radius-lg); background: #e0cebd; }
+.id-cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 42%; }
+.work-body p + p { margin-top: 18px; }
+.id-title { margin-bottom: 26px; font-size: clamp(28px, 3.4vw, 44px); }
+.id-sec { padding: clamp(48px, 6vw, 84px) 0 0; }
+.id-colors { display: grid; grid-template-columns: 1.6fr 1fr 1fr; overflow: hidden; border-radius: var(--radius-lg); }
+.id-colors div { display: flex; flex-direction: column; justify-content: flex-end; min-height: 280px; padding: 26px; color: #1a1c1d; }
+.id-colors b { font-family: var(--font-display); font-size: 22px; }
+.id-colors p { font-size: 16px; line-height: 1.7; }
+.id-colors code { align-self: flex-start; unicode-bidi: isolate; direction: ltr; font-family: var(--font-display); font-size: 16px; }
+.id-colors .c1 { background: #1a1c1d; color: #e4d6ba; box-shadow: inset 0 0 0 1px var(--line); }
+.id-colors .c2 { background: #c6725b; }
+.id-colors .c3 { background: #e4d6ba; }
+.id-fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.id-fonts div { padding: 22px 0; border-top: 1px solid var(--line); }
+.id-fonts b { display: block; font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); font-weight: 600; }
+.id-fonts p { margin-top: 6px; color: var(--muted); font-size: 17px; }
+.id-apps { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); }
+.id-apps figure { margin: 0; }
+.id-apps .is-wide { grid-column: 1 / -1; }
+.id-apps img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); }
+.id-apps figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
+
+/* الإنجليزي: نفس الأماكن، والنص من اليسار */
+html[lang="en"] :is(.board__apps, .id-colors, .id-fonts, .id-apps) { direction: rtl; }
+html[lang="en"] :is(.id-colors, .id-fonts, .id-apps) > * { text-align: left; }
+
+@media (max-width: 860px) {
+  .board__apps { grid-template-columns: 1fr 1fr; }
+  .board__apps img:first-child { grid-column: 1 / -1; }
+  .id-colors, .id-fonts, .id-apps { grid-template-columns: 1fr; }
+  .id-colors div { min-height: 170px; }
+}
+.id-sec + .invite { margin-top: clamp(60px, 8vw, 110px); }

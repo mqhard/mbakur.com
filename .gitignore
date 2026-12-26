@@ -1,28 +1,12 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-\n# Environment variables
-.env
-.env.local
-*.zip
+Thumbs.db
+*.log
+node_modules/
+.vscode/
+docs/
+Claude outputs/
+case.html
+AGENTS.md
+CLAUDE.md
+claude-settings.json
+design-lock.sha256

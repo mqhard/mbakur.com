@@ -1,32 +1,29 @@
 name: Deploy to Hostinger
 
+# أي دفعة إلى main تنشر الموقع مباشرة على mbakur.com
+# النسخة القديمة في فرع old، وتنشر على mbakur.com/old
 on:
   push:
     branches: [ main ]
 
 jobs:
   web-deploy:
-    name: 🎉 Deploy
+    name: Deploy
     runs-on: ubuntu-latest
     steps:
-    - name: 🚚 Get latest code
-      uses: actions/checkout@v3
+    - name: Get latest code
+      uses: actions/checkout@v4
 
-    - name: Use Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '22.x'
-
-    - name: 🔨 Build Project
-      run: |
-        npm install
-        npm run build
-    
-    - name: 📂 Sync files
+    - name: Sync files
       uses: SamKirkland/FTP-Deploy-Action@v4.3.4
       with:
         server: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        local-dir: ./dist/
+        local-dir: ./
         server-dir: /domains/mbakur.com/public_html/
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/.DS_Store
+          README.md

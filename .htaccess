@@ -1,0 +1,40 @@
+# mbakur.com — إعدادات الاستضافة (LiteSpeed / Apache على هوستنقر)
+Options -MultiViews -Indexes
+<IfModule mod_dir.c>
+  # فيه مجلد work وصفحة work.html بنفس الاسم، فنمنع تحويل /work إلى /work/
+  DirectorySlash Off
+</IfModule>
+RewriteEngine On
+RewriteBase /
+
+# 0) ملفات شهادة الأمان مسموحة، والنسخة القديمة لها إعداداتها داخل /old
+RewriteRule ^\.well-known/ - [L]
+RewriteRule ^(old|en)$ /$1/ [R=301,L]
+RewriteRule ^old/ - [L]
+
+# 1) منع الوصول للملفات الداخلية والمخفية
+RewriteRule (^|/)\. - [F,L]
+RewriteRule (^|/)docs/ - [F,L]
+RewriteRule \.(md|sha256|ya?ml|sh|zip)$ - [F,L,NC]
+
+# 2) تحويل روابط الموقع القديم إلى أماكنها الجديدة (301 دائم)
+RewriteRule ^expertise/?$ /#pillars [R=301,NE,L]
+RewriteRule ^brand-gallery/?$ /work [R=301,L]
+RewriteRule ^creative-direction/?$ /work [R=301,L]
+RewriteRule ^legacy/?$ / [R=301,L]
+RewriteRule ^dashboard/?$ /contact [R=301,L]
+RewriteRule ^brand-project/samt-architecture/?$ /work/samt [R=301,L]
+RewriteRule ^(brand-project/.+|brand-identity|login|reset-password)/?$ /old/$1 [R=302,L]
+
+# 3) روابط بلا امتداد: /work بدل /work.html، و/work/sumify-launch بدل /work/sumify-launch.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.*[^/])$ $1.html [L]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>
